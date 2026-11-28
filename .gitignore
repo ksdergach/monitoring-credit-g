@@ -1,0 +1,17 @@
+# окружение Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# секреты (токен Telegram-бота и т. п.) — в git не попадают
+secrets/*
+!secrets/README.md
+.env
+
+# кэш скачанного датасета
+data/
+
+# служебные файлы
+.DS_Store
+catboost_info/

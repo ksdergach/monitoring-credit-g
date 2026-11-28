@@ -1,0 +1,11 @@
+# Python 3.12
+evidently==0.7.23
+# evidently 0.7.23 не работает с pandas 3.x (ImportError infer_dtype_from_object)
+pandas==2.3.3
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+catboost==1.2.10
+matplotlib==3.11.2
+prometheus-client==0.26.0
+ipykernel==7.4.0
