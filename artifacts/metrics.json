@@ -1,0 +1,30 @@
+{
+  "control": {
+    "f1_good": 0.8426,
+    "f1_bad": 0.4151,
+    "roc_auc": 0.8116,
+    "approval_rate": 0.88,
+    "bad_share": 0.304
+  },
+  "age_plus_5": {
+    "f1_good": 0.84,
+    "f1_bad": 0.36,
+    "roc_auc": 0.8004,
+    "approval_rate": 0.904,
+    "bad_share": 0.304
+  },
+  "bad_60": {
+    "f1_good": 0.6358,
+    "f1_bad": 0.4444,
+    "roc_auc": 0.7349,
+    "approval_rate": 0.808,
+    "bad_share": 0.6
+  },
+  "both": {
+    "f1_good": 0.6275,
+    "f1_bad": 0.4124,
+    "roc_auc": 0.7333,
+    "approval_rate": 0.824,
+    "bad_share": 0.6
+  }
+}
