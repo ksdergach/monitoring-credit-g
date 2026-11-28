@@ -15,3 +15,6 @@ data/
 # служебные файлы
 .DS_Store
 catboost_info/
+
+# HTML-отчёты Evidently (по 4–5 МБ) создаёт ноутбук
+reports/evidently/
