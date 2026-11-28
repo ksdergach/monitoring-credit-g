@@ -1,0 +1,9 @@
+groups:
+  - name: test
+    rules:
+      - alert: TestAlert
+        expr: test_metric > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "Проверка связи Prometheus → Alertmanager → Telegram"
