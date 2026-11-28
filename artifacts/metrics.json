@@ -30,7 +30,16 @@
       "foreign_worker": 0.0068
     },
     "approval_pvalue": 0.9097,
-    "proba_pvalue": 0.7131
+    "proba_pvalue": 0.7131,
+    "di": 0.8355,
+    "di_ci": [
+      0.6929,
+      0.9792
+    ],
+    "dtpr": -0.0316,
+    "dfpr": -0.3636,
+    "women": 46,
+    "loss_diff": -0.3148
   },
   "age_plus_5": {
     "f1_good": 0.84,
@@ -63,7 +72,16 @@
       "foreign_worker": 0.0068
     },
     "approval_pvalue": 0.5585,
-    "proba_pvalue": 0.7131
+    "proba_pvalue": 0.7131,
+    "di": 0.9051,
+    "di_ci": [
+      0.7755,
+      1.0305
+    ],
+    "dtpr": 0.0018,
+    "dfpr": -0.2386,
+    "women": 46,
+    "loss_diff": -0.1192
   },
   "bad_60": {
     "f1_good": 0.6358,
@@ -96,7 +114,16 @@
       "foreign_worker": 0.0024
     },
     "approval_pvalue": 0.0464,
-    "proba_pvalue": 0.0067
+    "proba_pvalue": 0.0067,
+    "di": 0.8046,
+    "di_ci": [
+      0.6255,
+      0.9877
+    ],
+    "dtpr": -0.0653,
+    "dfpr": -0.1588,
+    "women": 39,
+    "loss_diff": 0.1005
   },
   "both": {
     "f1_good": 0.6275,
@@ -129,6 +156,15 @@
       "foreign_worker": 0.0024
     },
     "approval_pvalue": 0.1101,
-    "proba_pvalue": 0.0109
+    "proba_pvalue": 0.0109,
+    "di": 0.8642,
+    "di_ci": [
+      0.6922,
+      1.0425
+    ],
+    "dtpr": -0.0653,
+    "dfpr": -0.0874,
+    "women": 39,
+    "loss_diff": 0.3569
   }
 }
