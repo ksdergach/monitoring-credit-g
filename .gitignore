@@ -18,3 +18,6 @@ catboost_info/
 
 # HTML-отчёты Evidently (по 4–5 МБ) создаёт ноутбук
 reports/evidently/
+
+# текущий сценарий экспортёра (меняется командой exporter.py set)
+monitoring/scenario.txt

@@ -1,9 +1,44 @@
 groups:
-  - name: test
+  - name: model-monitoring
     rules:
-      - alert: TestAlert
-        expr: test_metric > 0
+      # ранний сигнал: признак сильно изменился относительно эталона
+      # порог 0.32 — 99-й перцентиль max PSI без дрейфа (раздел 8.2 ноутбука)
+      - alert: ModelFeatureDrift
+        expr: model_feature_psi >= 0.32
+        for: 1m
         labels:
           severity: warning
         annotations:
-          summary: "Проверка связи Prometheus → Alertmanager → Telegram"
+          summary: 'Дрейф признака {{ $labels.feature }}'
+          description: 'PSI = {{ printf "%.2f" $value }}, порог 0.32. Распределение признака изменилось относительно эталона.'
+
+      # ранний сигнал: изменилось распределение ответов модели (раздел 8.4)
+      - alert: ModelPredictionDrift
+        expr: model_prediction_drift_pvalue < 0.05
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Дрейф прогнозов модели'
+          description: 'p-value = {{ printf "%.3f" $value }}, порог 0.05. Вероятности модели распределены не так, как на эталоне.'
+
+      # ущерб: качество модели ниже шума на эталоне (раздел 5)
+      - alert: ModelQualityDegraded
+        expr: model_f1 < 0.75
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Качество модели упало'
+          description: 'F1 (good) = {{ printf "%.3f" $value }}, порог 0.75.'
+
+      # надёжность самого мониторинга: без этого правила падение экспортёра
+      # выглядело бы как «отбой» по всем остальным алертам
+      - alert: ExporterDown
+        expr: up{job="exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Экспортёр метрик не отвечает'
+          description: 'Prometheus больше минуты не может получить метрики модели. Пока это так, остальные алерты не работают, и их «отбой» не означает, что проблема устранена.'

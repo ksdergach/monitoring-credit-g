@@ -21,4 +21,5 @@ services:
       - "127.0.0.1:9093:9093"
     volumes:
       - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./alertmanager/telegram.tmpl:/etc/alertmanager/telegram.tmpl:ro
       - ../secrets:/etc/alertmanager/secrets:ro

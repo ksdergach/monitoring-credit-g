@@ -1,0 +1,12 @@
+{{ define "telegram.ru" -}}
+{{ range .Alerts.Firing -}}
+{{ if eq .Labels.severity "critical" }}🔴 <b>КРИТИЧНО</b>{{ else }}🟡 <b>Предупреждение</b>{{ end }}: {{ .Annotations.summary | html }}
+{{ .Annotations.description | html }}
+<a href="{{ reReplaceAll "&" "&amp;" .GeneratorURL }}">график в Prometheus</a>
+
+{{ end -}}
+{{ range .Alerts.Resolved -}}
+✅ <b>Отбой</b>: {{ .Annotations.summary | html }}
+
+{{ end -}}
+{{- end }}
