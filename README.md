@@ -103,9 +103,10 @@ python -m ipykernel install --user --name=monitoring-credit-g
 1. **Ноутбук.** Откройте `notebooks/monitoring.ipynb` и выполните все ячейки (около 2–3 минут, нужен интернет для загрузки `credit-g` с OpenML). Ноутбук пересчитывает `artifacts/` и строит HTML-отчёты Evidently в `reports/evidently/`.
 2. **Экспортёр** (в отдельном терминале, из корня репозитория, с активированным окружением):
    ```bash
+   python monitoring/exporter.py set control
    python monitoring/exporter.py serve
    ```
-   Экспортёр запускается первым: иначе через минуту сработает алерт «Экспортёр метрик не отвечает».
+   Экспортёр запускается первым: иначе через минуту сработает алерт «Экспортёр метрик не отвечает». Команда `set control` нужна, чтобы демонстрация начиналась с контроля: экспортёр запоминает последний выбранный сценарий.
 3. **Prometheus и Alertmanager:**
    ```bash
    cd monitoring
@@ -113,7 +114,7 @@ python -m ipykernel install --user --name=monitoring-credit-g
    cd ..
    ```
    Prometheus — http://localhost:9090, Alertmanager — http://localhost:9093 (доступны только с этого компьютера).
-4. **Сценарии** переключаются командой (из корня репозитория, с активированным окружением):
+4. **Сценарии** переключаются по одной команде (из корня репозитория, с активированным окружением); перед следующей дождитесь сообщения в Telegram:
    ```bash
    python monitoring/exporter.py set age_plus_5   # возраст +5
    python monitoring/exporter.py set bad_60       # доля невозвратов 60 %
